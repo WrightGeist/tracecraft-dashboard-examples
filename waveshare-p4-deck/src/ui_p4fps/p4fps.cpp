@@ -17,9 +17,9 @@
 #include "p4fps.h"
 #include "tc_generated.h"
 
-LV_FONT_DECLARE(geist_mono_22);    // page title (deck heading voice)
-LV_FONT_DECLARE(geist_mono_240);   // hero fps readout (digits, 179px ink)
-LV_FONT_DECLARE(geist_sans_16);    // subtitle + Y-axis numbers
+LV_FONT_DECLARE(barlow_bold_text_56);    // page title (deck heading voice)
+LV_FONT_DECLARE(barlow_bold_240);   // hero fps readout (digits, 174px line)
+LV_FONT_DECLARE(barlow_semibold_28);    // subtitle + Y-axis numbers
 
 namespace {
 
@@ -38,7 +38,7 @@ constexpr uint32_t kRed   = 0xff453a;
 constexpr int kChartX = 100, kChartY = 214;
 constexpr int kChartW = 1280 - kChartX - 36;    // 1144
 constexpr int kChartH = 452;
-constexpr int kYLabX = 40, kYLabW = 48;
+constexpr int kYLabX = 28, kYLabW = 60;
 constexpr int kRangeMax = 160;                  // Y axis 0..160 fps
 constexpr int kPoints = 240;                    // 240 x 250 ms = 60 s window
 constexpr uint32_t kTickMs = 250;
@@ -86,19 +86,19 @@ lv_obj_t* p4fps_setup() {
   lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
   lv_obj_remove_flag(scr, LV_OBJ_FLAG_SCROLLABLE);
 
-  lv_obj_t* title = mkLabel(scr, &geist_mono_22, kInk, "FPS");
+  lv_obj_t* title = mkLabel(scr, &barlow_bold_text_56, kInk, "FPS");
   lv_obj_set_style_text_letter_space(title, 3, 0);
   lv_obj_set_pos(title, 36, 28);
   // States the HOST's window, which is where the averaging happens. The old
   // text claimed "1.5s AVG" while the hero was really ~3 s wide —
   // a number on glass that was wrong about itself.
-  lv_obj_t* sub = mkLabel(scr, &geist_sans_16, kDim, "GAME FRAME RATE  /  ~1.5s AVG (HOST)  /  LIVE ONLY");
+  lv_obj_t* sub = mkLabel(scr, &barlow_semibold_28, kDim, "GAME FRAME RATE");
   lv_obj_set_style_text_letter_space(sub, 1, 0);
-  lv_obj_set_pos(sub, 36, 62);
+  lv_obj_set_pos(sub, 36, 96);
 
   // Hero readout, right-aligned across the top — the 240px digit face
-  // (179px ink -> rows 14..193; the chart starts below at 214).
-  s_hero = mkLabel(scr, &geist_mono_240, kMiss, "--");
+  // (174px line -> rows 14..188; the chart starts below at 214).
+  s_hero = mkLabel(scr, &barlow_bold_240, kMiss, "--");
   lv_obj_set_width(s_hero, 460);
   lv_obj_set_style_text_align(s_hero, LV_TEXT_ALIGN_RIGHT, 0);
   lv_obj_set_pos(s_hero, 1280 - 36 - 460, 14);
@@ -129,10 +129,10 @@ lv_obj_t* p4fps_setup() {
   // Y-axis numbers at 0/40/80/120/160, aligned to the gridlines.
   for (int k = 0; k <= 4; k++) {
     char b[8]; snprintf(b, sizeof(b), "%d", kRangeMax * k / 4);
-    lv_obj_t* yl = mkLabel(scr, &geist_sans_16, kDim, b);
+    lv_obj_t* yl = mkLabel(scr, &barlow_semibold_28, kDim, b);
     lv_obj_set_width(yl, kYLabW);
     lv_obj_set_style_text_align(yl, LV_TEXT_ALIGN_RIGHT, 0);
-    lv_obj_set_pos(yl, kYLabX, kChartY + kChartH * (4 - k) / 4 - 9);
+    lv_obj_set_pos(yl, kYLabX, kChartY + kChartH * (4 - k) / 4 - 15);
   }
 
   return scr;

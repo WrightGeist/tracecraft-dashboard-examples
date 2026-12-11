@@ -39,9 +39,9 @@
 // it predates per-channel presence (Store::has()) and, unlike it, works with
 // every recorder version. Never infer support from values.
 //
-// Typography: all Geist. Words + captions use Geist Sans semibold subsets
-// (full ASCII + the degree sign); numerals stay Geist Mono (digit subsets).
-// Both live in ui_p4dash/fonts/ (NOTICE.md has the regen commands), so the
+// Typography: all Barlow. Words + captions use Barlow Semi Condensed semibold subsets
+// (full ASCII + the degree sign); numerals stay Barlow Semi Condensed (digit subsets).
+// Both live in ui_p4dash/fonts/ (the README has the regen command), so the
 // deck speaks one type family across every page.
 #include <Arduino.h>
 #include <lvgl.h>
@@ -51,15 +51,15 @@
 #include "p4weather.h"
 #include "tc_generated.h"
 
-LV_FONT_DECLARE(geist_mono_96);       // hero temperatures  (0-9 -)
-LV_FONT_DECLARE(geist_mono_time_48);  // header clock + wind speed (0-9 : . + -)
-LV_FONT_DECLARE(geist_mono_time_36);  // tile numerals      (0-9 : . + -)
-LV_FONT_DECLARE(geist_mono_22);       // page title — the deck's shared heading voice
-LV_FONT_DECLARE(geist_sans_16);       // compass cardinals
-LV_FONT_DECLARE(geist_sans_24);       // tile captions
-LV_FONT_DECLARE(geist_sans_28);       // group captions, units, rain-row labels
-LV_FONT_DECLARE(geist_sans_32);       // forecast axis markers + (n/a)
-LV_FONT_DECLARE(geist_sans_40);       // wetness / grip words + hero degree units
+LV_FONT_DECLARE(barlow_bold_96);       // hero temperatures  (0-9 -)
+LV_FONT_DECLARE(barlow_bold_time_48);  // header clock + wind speed (0-9 : . + -)
+LV_FONT_DECLARE(barlow_bold_time_36);  // tile numerals      (0-9 : . + -)
+LV_FONT_DECLARE(barlow_semibold_22);       // page title — the deck's shared heading voice
+LV_FONT_DECLARE(barlow_semibold_16);       // compass cardinals
+LV_FONT_DECLARE(barlow_semibold_24);       // tile captions
+LV_FONT_DECLARE(barlow_semibold_28);       // group captions, units, rain-row labels
+LV_FONT_DECLARE(barlow_semibold_32);       // forecast axis markers + (n/a)
+LV_FONT_DECLARE(barlow_semibold_40);       // wetness / grip words + hero degree units
 
 namespace {
 
@@ -258,7 +258,7 @@ void setWindArrow(int deg) {
   lv_line_set_points(s_windArrow, s_arrowPts, 5);
 }
 
-// Hero temperature: mono digits + a Montserrat degree unit re-hung off the
+// Hero temperature: tabular digits + a Barlow degree unit re-hung off the
 // digits' right edge after every text change (digit count varies).
 void alignHeroDeg(lv_obj_t* val, lv_obj_t* deg) {
   lv_obj_update_layout(val);
@@ -491,9 +491,9 @@ lv_obj_t* p4weather_setup() {
   }
 
   // --- header: large title + in-sim clock -----------------------------------------
-  s_title = makeCaption(scr, &geist_mono_22, kInk, "WEATHER", 3);
+  s_title = makeCaption(scr, &barlow_semibold_22, kInk, "WEATHER", 3);
   lv_obj_set_pos(s_title, kM + 4, 40);
-  s_clock = makeLabel(scr, &geist_mono_time_48, kMiss, "--:--");
+  s_clock = makeLabel(scr, &barlow_bold_time_48, kMiss, "--:--");
   lv_obj_align(s_clock, LV_ALIGN_TOP_RIGHT, -(kM + 4), 24);
 
   // ================= AIR card =====================================================
@@ -502,17 +502,17 @@ lv_obj_t* p4weather_setup() {
   s_card[0] = air;
   lv_obj_set_style_bg_opa(air, 235, 0);   // sky-adaptive — updateSky retunes this
   applyFrost(air);
-  lv_obj_t* airCap = makeCaption(air, &geist_sans_28, kInk2, "AIR", 2);
+  lv_obj_t* airCap = makeCaption(air, &barlow_semibold_28, kInk2, "AIR", 2);
   lv_obj_set_pos(airCap, kPad, 18);
 
   // Hero: ambient temperature.
-  s_airVal = makeLabel(air, &geist_mono_96, kMiss, "-");
+  s_airVal = makeLabel(air, &barlow_bold_96, kMiss, "-");
   lv_obj_set_pos(s_airVal, kPad, 84);
-  s_airDeg = makeLabel(air, &geist_sans_40, kMiss, "\xC2\xB0""C");
+  s_airDeg = makeLabel(air, &barlow_semibold_40, kMiss, "\xC2\xB0""C");
   alignHeroDeg(s_airVal, s_airDeg);
 
   // Wind compass: ring + cardinal marks + through-arrow, speed hung below.
-  s_windCap = makeCaption(air, &geist_sans_24, kMiss, "WIND", 1);
+  s_windCap = makeCaption(air, &barlow_semibold_24, kMiss, "WIND", 1);
   lv_obj_set_width(s_windCap, kRingD);
   lv_obj_set_style_text_align(s_windCap, LV_TEXT_ALIGN_CENTER, 0);
   lv_obj_set_pos(s_windCap, kRingX, 20);
@@ -530,7 +530,7 @@ lv_obj_t* p4weather_setup() {
                                     LV_ALIGN_BOTTOM_MID, LV_ALIGN_LEFT_MID };
   const int cardDx[4] = { 0, -12, 0, 12 }, cardDy[4] = { 10, 0, -10, 0 };
   for (int i = 0; i < 4; i++) {
-    s_cardinal[i] = makeLabel(s_windRing, &geist_sans_16, kMiss, cardTxt[i]);
+    s_cardinal[i] = makeLabel(s_windRing, &barlow_semibold_16, kMiss, cardTxt[i]);
     lv_obj_align(s_cardinal[i], cardAlign[i], cardDx[i], cardDy[i]);
   }
   s_windArrow = lv_line_create(s_windRing);
@@ -539,8 +539,8 @@ lv_obj_t* p4weather_setup() {
   lv_obj_set_style_line_rounded(s_windArrow, true, 0);
   lv_obj_set_style_line_color(s_windArrow, hex(kMiss), 0);
   setWindArrow(0);
-  s_windVal = makeLabel(air, &geist_mono_time_48, kMiss, "--");
-  s_windUnit = makeLabel(air, &geist_sans_28, kMiss, "km/h");
+  s_windVal = makeLabel(air, &barlow_bold_time_48, kMiss, "--");
+  s_windUnit = makeLabel(air, &barlow_semibold_28, kMiss, "km/h");
   lv_obj_align_to(s_windVal, s_windRing, LV_ALIGN_OUT_BOTTOM_MID, -34, 8);
   lv_obj_align_to(s_windUnit, s_windVal, LV_ALIGN_OUT_RIGHT_BOTTOM, 6, -6);
 
@@ -551,11 +551,11 @@ lv_obj_t* p4weather_setup() {
     lv_obj_t* t = makeBox(air, 174, kRowBH, kInset, 16);
     lv_obj_set_pos(t, kPad + i * 186, kRowBY);
     s_tile[i] = t;
-    s_statCap[i] = makeCaption(t, &geist_sans_24, kMiss, statTitles[i], 1);
+    s_statCap[i] = makeCaption(t, &barlow_semibold_24, kMiss, statTitles[i], 1);
     lv_obj_set_pos(s_statCap[i], 14, 10);
-    s_statVal[i] = makeLabel(t, &geist_mono_time_36, kMiss, "--");
+    s_statVal[i] = makeLabel(t, &barlow_bold_time_36, kMiss, "--");
     lv_obj_set_pos(s_statVal[i], 14, 84);
-    s_statUnit[i] = makeLabel(t, &geist_sans_28, kMiss, statUnits[i]);
+    s_statUnit[i] = makeLabel(t, &barlow_semibold_28, kMiss, statUnits[i]);
     lv_obj_align_to(s_statUnit[i], s_statVal[i], LV_ALIGN_OUT_RIGHT_BOTTOM, 6, -4);
   }
 
@@ -565,13 +565,13 @@ lv_obj_t* p4weather_setup() {
   s_card[1] = trk;
   lv_obj_set_style_bg_opa(trk, 235, 0);   // sky-adaptive — updateSky retunes this
   applyFrost(trk);
-  lv_obj_t* trkCap = makeCaption(trk, &geist_sans_28, kInk2, "TRACK", 2);
+  lv_obj_t* trkCap = makeCaption(trk, &barlow_semibold_28, kInk2, "TRACK", 2);
   lv_obj_set_pos(trkCap, kPad, 18);
 
   // Hero: surface temperature (heat-tinted when hot).
-  s_trkVal = makeLabel(trk, &geist_mono_96, kMiss, "-");
+  s_trkVal = makeLabel(trk, &barlow_bold_96, kMiss, "-");
   lv_obj_set_pos(s_trkVal, kPad, 84);
-  s_trkDeg = makeLabel(trk, &geist_sans_40, kMiss, "\xC2\xB0""C");
+  s_trkDeg = makeLabel(trk, &barlow_semibold_40, kMiss, "\xC2\xB0""C");
   alignHeroDeg(s_trkVal, s_trkDeg);
 
   // Surface wetness: caption-less — the word IS the tile ("Mostly Dry"),
@@ -579,7 +579,7 @@ lv_obj_t* p4weather_setup() {
   lv_obj_t* surf = makeBox(trk, kTrkW - 2 * kPad, kTileH2, kInset, 16);
   lv_obj_set_pos(surf, kPad, kSurfY);
   s_tile[4] = surf;
-  s_wetVal = makeLabel(surf, &geist_sans_40, kMiss, "(n/a)");
+  s_wetVal = makeLabel(surf, &barlow_semibold_40, kMiss, "(n/a)");
   lv_obj_set_pos(s_wetVal, 14, 8);
   for (int i = 0; i < 7; i++) {
     s_wetSeg[i] = makeBox(surf, 43, 8, kWell, 4);
@@ -590,7 +590,7 @@ lv_obj_t* p4weather_setup() {
   lv_obj_t* grip = makeBox(trk, kTrkW - 2 * kPad, kTileH2, kInset, 16);
   lv_obj_set_pos(grip, kPad, kGripY);
   s_tile[5] = grip;
-  s_gripVal = makeLabel(grip, &geist_sans_40, kMiss, "(n/a)");
+  s_gripVal = makeLabel(grip, &barlow_semibold_40, kMiss, "(n/a)");
   lv_obj_set_pos(s_gripVal, 14, 8);
   for (int i = 0; i < 5; i++) {
     s_gripSeg[i] = makeBox(grip, 63, 8, kWell, 4);
@@ -606,16 +606,16 @@ lv_obj_t* p4weather_setup() {
   lv_obj_set_pos(fc, kM, kFcY);
   s_card[2] = fc;
   applyFrost(fc);
-  s_fcCap = makeCaption(fc, &geist_sans_24, kInk2, "FORECAST", 1);
+  s_fcCap = makeCaption(fc, &barlow_semibold_24, kInk2, "FORECAST", 1);
   lv_obj_set_pos(s_fcCap, kPad, 10);
   const char* axisTxt[5] = { "NOW", "+30 min", "+60 min", "+90 min", "+120 min" };
   for (int i = 0; i < 5; i++) {
-    s_fcAxis[i] = makeCaption(fc, &geist_sans_32, kMiss, axisTxt[i], 1);
+    s_fcAxis[i] = makeCaption(fc, &barlow_semibold_32, kMiss, axisTxt[i], 1);
     lv_obj_set_width(s_fcAxis[i], 140);
     lv_obj_set_style_text_align(s_fcAxis[i], LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_pos(s_fcAxis[i], kFcX0 + i * 30 * kFcPxPerMin - 70, 96);
   }
-  s_fcNa = makeLabel(fc, &geist_sans_32, kMiss, "(n/a)");
+  s_fcNa = makeLabel(fc, &barlow_semibold_32, kMiss, "(n/a)");
   lv_obj_align(s_fcNa, LV_ALIGN_CENTER, 0, 6);
   lv_obj_add_flag(s_fcNa, LV_OBJ_FLAG_HIDDEN);
   for (int g = 0; g < kFcGlyphs; g++) {

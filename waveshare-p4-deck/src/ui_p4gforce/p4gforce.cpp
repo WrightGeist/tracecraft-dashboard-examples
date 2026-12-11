@@ -37,13 +37,13 @@
 #include "p4gforce.h"
 #include "tc_generated.h"
 
-LV_FONT_DECLARE(geist_mono_22);    // page title
-LV_FONT_DECLARE(geist_sans_16);    // captions + axis numbers
-// geist_mono_time_* is the family that carries '+', '-' AND '.' (it renders signed
-// lap deltas). The plain geist_mono_56 is a digits+minus subset with NO plus and NO
+LV_FONT_DECLARE(barlow_semibold_22);    // page title
+LV_FONT_DECLARE(barlow_semibold_16);    // captions + axis numbers
+// barlow_bold_time_* is the family that carries '+', '-' AND '.' (it renders signed
+// lap deltas). The plain barlow_bold_56 is a digits+minus subset with NO plus and NO
 // decimal point, so a "%+.1f" value rendered as box-0-box-3. Any signed decimal
 // readout wants this family; check the -r range in a font's header before using it.
-LV_FONT_DECLARE(geist_mono_time_72);   // value readouts (signed, one decimal)
+LV_FONT_DECLARE(barlow_bold_time_72);   // value readouts (signed, one decimal)
 
 namespace {
 
@@ -160,17 +160,17 @@ lv_obj_t* p4gforce_setup() {
   lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
   lv_obj_set_style_bg_color(scr, lv_color_hex(kBg), 0);
 
-  mkLabel(scr, 36, 28, "G-FORCE", &geist_mono_22, kInk);
+  mkLabel(scr, 36, 28, "G-FORCE", &barlow_semibold_22, kInk);
 
   // ---- friction circle -------------------------------------------------------
   mkRing(scr, 1); mkRing(scr, 2); mkRing(scr, 3);
   mkBox(scr, kCx - kR, kCy, kR * 2, 1, kGrid);          // horizontal axis
   mkBox(scr, kCx, kCy - kR, 1, kR * 2, kGrid);          // vertical axis
 
-  mkLabel(scr, kCx - 16, kCy - kR - 30, "BRAKE", &geist_sans_16, kDim);
-  mkLabel(scr, kCx - 12, kCy + kR + 12, "ACCEL", &geist_sans_16, kDim);
-  mkLabel(scr, kCx - kR - 46, kCy - 10, "LEFT", &geist_sans_16, kDim);
-  mkLabel(scr, kCx + kR + 12, kCy - 10, "RIGHT", &geist_sans_16, kDim);
+  mkLabel(scr, kCx - 16, kCy - kR - 30, "BRAKE", &barlow_semibold_16, kDim);
+  mkLabel(scr, kCx - 12, kCy + kR + 12, "ACCEL", &barlow_semibold_16, kDim);
+  mkLabel(scr, kCx - kR - 46, kCy - 10, "LEFT", &barlow_semibold_16, kDim);
+  mkLabel(scr, kCx + kR + 12, kCy - 10, "RIGHT", &barlow_semibold_16, kDim);
 
   for (int i = 0; i < kTrailN; i++) {
     s_trail[i] = lv_obj_create(scr);
@@ -203,8 +203,8 @@ lv_obj_t* p4gforce_setup() {
   }
 
   // Ends labeled anyway — the scale is signed and unlabeled ticks are ambiguous.
-  mkLabel(scr, kColCx - 52, kColTop - 34, "COMPRESSION", &geist_sans_16, kDim);
-  mkLabel(scr, kColCx - 30, kColBot + 12, "LIGHT", &geist_sans_16, kDim);
+  mkLabel(scr, kColCx - 52, kColTop - 34, "COMPRESSION", &barlow_semibold_16, kDim);
+  mkLabel(scr, kColCx - 30, kColBot + 12, "LIGHT", &barlow_semibold_16, kDim);
 
   s_vPeakUp = mkBox(scr, kColCx - kColW / 2, kColCy, kColW, 2, kBlue);
   lv_obj_set_style_bg_opa(s_vPeakUp, LV_OPA_TRANSP, 0);
@@ -220,12 +220,12 @@ lv_obj_t* p4gforce_setup() {
   lv_obj_set_pos(s_vdot, kColCx - kVDotD / 2, kColCy - kVDotD / 2);
 
   // ---- readouts --------------------------------------------------------------
-  mkLabel(scr, 812, 176, "LAT", &geist_sans_16, kDim);
-  s_latVal = mkLabel(scr, 812, 196, "--", &geist_mono_time_72, kInk);
-  mkLabel(scr, 812, 316, "LON", &geist_sans_16, kDim);
-  s_lonVal = mkLabel(scr, 812, 336, "--", &geist_mono_time_72, kInk);
-  mkLabel(scr, 812, 456, "VERT", &geist_sans_16, kDim);
-  s_vertVal = mkLabel(scr, 812, 476, "--", &geist_mono_time_72, kInk);
+  mkLabel(scr, 812, 176, "LAT", &barlow_semibold_16, kDim);
+  s_latVal = mkLabel(scr, 812, 196, "--", &barlow_bold_time_72, kInk);
+  mkLabel(scr, 812, 316, "LON", &barlow_semibold_16, kDim);
+  s_lonVal = mkLabel(scr, 812, 336, "--", &barlow_bold_time_72, kInk);
+  mkLabel(scr, 812, 456, "VERT", &barlow_semibold_16, kDim);
+  s_vertVal = mkLabel(scr, 812, 476, "--", &barlow_bold_time_72, kInk);
 
   return scr;
 }
