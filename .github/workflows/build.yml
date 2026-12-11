@@ -23,6 +23,7 @@ jobs:
           - t4-s3-deck
           - t-display-s3-gmeter
           - t-display-s3-amoled-dash
+          - t-display-s3-led-clock
           - crowpanel-round-dash
           - waveshare-p4-deck
           - headless-serial-console
