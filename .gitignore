@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.eez-project-ui-state
+.font-build/
+work/

@@ -1,0 +1,104 @@
+[
+  {
+    "size": 150,
+    "weight": "Bold",
+    "range": "0x30-0x39",
+    "output": "src/ui_p4dash/fonts/barlow_bold_150.c"
+  },
+  {
+    "size": 22,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_22.c"
+  },
+  {
+    "size": 240,
+    "weight": "Bold",
+    "range": "0x30-0x39,0x2D,0x4E,0x52",
+    "output": "src/ui_p4dash/fonts/barlow_bold_240.c"
+  },
+  {
+    "size": 56,
+    "weight": "Bold",
+    "range": "0x30-0x39,0x2D,0x46,0x4F",
+    "output": "src/ui_p4dash/fonts/barlow_bold_56.c"
+  },
+  {
+    "size": 96,
+    "weight": "Bold",
+    "range": "0x30-0x39,0x2D",
+    "output": "src/ui_p4dash/fonts/barlow_bold_96.c"
+  },
+  {
+    "size": 120,
+    "weight": "Bold",
+    "range": "0x2B,0x2D,0x2E,0x30-0x39,0x3A,0x47,0x4F",
+    "output": "src/ui_p4dash/fonts/barlow_bold_time_120.c"
+  },
+  {
+    "size": 36,
+    "weight": "Bold",
+    "range": "0x2B,0x2D,0x2E,0x30-0x39,0x3A",
+    "output": "src/ui_p4dash/fonts/barlow_bold_time_36.c"
+  },
+  {
+    "size": 48,
+    "weight": "Bold",
+    "range": "0x2B,0x2D,0x2E,0x30-0x39,0x3A",
+    "output": "src/ui_p4dash/fonts/barlow_bold_time_48.c"
+  },
+  {
+    "size": 72,
+    "weight": "Bold",
+    "range": "0x2B,0x2D,0x2E,0x30-0x39,0x3A",
+    "output": "src/ui_p4dash/fonts/barlow_bold_time_72.c"
+  },
+  {
+    "size": 14,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xB0",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_14.c"
+  },
+  {
+    "size": 16,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xB0",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_16.c"
+  },
+  {
+    "size": 24,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xB0",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_24.c"
+  },
+  {
+    "size": 28,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xA0-0x24F,0x1E00-0x1EFF",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_28.c"
+  },
+  {
+    "size": 32,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xA0-0x24F,0x1E00-0x1EFF",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_32.c"
+  },
+  {
+    "size": 40,
+    "weight": "SemiBold",
+    "range": "0x20-0x7E,0xA0-0x24F,0x1E00-0x1EFF",
+    "output": "src/ui_p4dash/fonts/barlow_semibold_40.c"
+  },
+  {
+    "size": 56,
+    "weight": "Bold",
+    "range": "0x20-0x7E",
+    "output": "src/ui_p4dash/fonts/barlow_bold_text_56.c"
+  },
+  {
+    "size": 80,
+    "weight": "Bold",
+    "range": "0x20-0x7E",
+    "output": "src/ui_p4dash/fonts/barlow_bold_text_80.c"
+  }
+]

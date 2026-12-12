@@ -5,6 +5,11 @@
 #include <string.h>
 #include <math.h>
 
+LV_FONT_DECLARE(barlow_semibold_22);
+LV_FONT_DECLARE(barlow_semibold_24);
+LV_FONT_DECLARE(barlow_semibold_40);
+LV_FONT_DECLARE(barlow_bold_text_56);
+
 using namespace tracecraft;
 namespace {
 lv_obj_t* values[6];
@@ -35,7 +40,8 @@ lv_obj_t* p4strategy_setup() {
   lv_obj_set_style_bg_color(screen, lv_color_hex(0x101216), 0);
   lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_t* title = lv_label_create(screen);
-  lv_obj_set_style_text_font(title, &lv_font_montserrat_32, 0);
+  lv_obj_set_style_text_font(title, &barlow_semibold_22, 0);
+  lv_obj_set_style_text_letter_space(title, 3, 0);
   lv_obj_set_style_text_color(title, lv_color_hex(0xf1f2f5), 0);
   lv_label_set_text(title, "FUEL / SESSION / PIT");
   lv_obj_set_pos(title, 30, 22);
@@ -49,19 +55,20 @@ lv_obj_t* p4strategy_setup() {
     lv_obj_set_style_pad_all(card, 20, 0);
     lv_obj_remove_flag(card, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_t* heading = lv_label_create(card);
-    lv_obj_set_style_text_font(heading, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_font(heading, &barlow_semibold_24, 0);
     lv_obj_set_style_text_color(heading, lv_color_hex(0x9aa8ba), 0);
     lv_label_set_text(heading, headings[i]);
     values[i] = lv_label_create(card);
     lv_obj_set_width(values[i], 350);
     lv_obj_set_pos(values[i], 0, 62);
-    lv_obj_set_style_text_font(values[i], &lv_font_montserrat_32, 0);
+    // Status strings need room for phrases such as "Outside pit lane".
+    lv_obj_set_style_text_font(values[i], i == 3 || i == 4 ? &barlow_semibold_40 : &barlow_bold_text_56, 0);
     lv_obj_set_style_text_color(values[i], lv_color_hex(0xf1f2f5), 0);
     lv_label_set_text(values[i], "--");
     details[i] = lv_label_create(card);
     lv_obj_set_width(details[i], 350);
     lv_obj_set_pos(details[i], 0, 150);
-    lv_obj_set_style_text_font(details[i], &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_font(details[i], &barlow_semibold_24, 0);
     lv_obj_set_style_text_color(details[i], lv_color_hex(0x9aa8ba), 0);
     lv_label_set_text(details[i], "");
   }

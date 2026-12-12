@@ -1,8 +1,8 @@
 // TraceCraft P4 timing dash — 1280x720 landscape, Waveshare ESP32-P4 5" DSI panel.
 //
-// PURE lap timing (no shift lights, no gear — the race dash page
-// carries those). Same style guide as the race dash (the recorder's
-// Diagnostic dashboard vocabulary — see p4dash.cpp):
+// PURE lap timing (no shift lights, no gear — the endurance page
+// carries those). Same style guide as the recorder's
+// Diagnostic dashboard vocabulary:
 //
 //   top band        CURRENT lap clock (left) + live DELTA to session best
 //                   (right, green/red, with a trend arrow: gaining/losing)
@@ -31,20 +31,20 @@
 #include "tc_generated.h"
 
 // Shared subsets.
-LV_FONT_DECLARE(geist_mono_22);       // captions + absent-value hints (ASCII)
-LV_FONT_DECLARE(geist_mono_time_36);  // row deltas (0-9 : . + -)
-LV_FONT_DECLARE(geist_sans_arrows_48); // gaining/losing trend arrow (U+2191/U+2193)
+LV_FONT_DECLARE(barlow_semibold_22);       // captions + absent-value hints (ASCII)
+LV_FONT_DECLARE(barlow_bold_time_36);  // row deltas (0-9 : . + -)
+LV_FONT_DECLARE(deck_arrows_48); // gaining/losing trend arrow (U+2191/U+2193)
 // P4 (1280x720) hero fonts.
-LV_FONT_DECLARE(geist_mono_96);       // lap number       (0-9 -)
-LV_FONT_DECLARE(geist_mono_time_72);  // current lap + big delta (0-9 : . + -)
-LV_FONT_DECLARE(geist_mono_time_48);  // last/best/pred/sector times
+LV_FONT_DECLARE(barlow_bold_96);       // lap number       (0-9 -)
+LV_FONT_DECLARE(barlow_bold_time_72);  // current lap + big delta (0-9 : . + -)
+LV_FONT_DECLARE(barlow_bold_time_48);  // last/best/pred/sector times
 
 // Board-selected fonts — the tick swaps these in/out dynamically, so they must
 // be pointers set by the setup, not hardcoded per call site.
 const lv_font_t* g_fCur  = nullptr;   // current-lap clock + big delta value
 const lv_font_t* g_fVal  = nullptr;   // last / best / pred values
 const lv_font_t* g_fLap  = nullptr;   // bottom lap counter
-const lv_font_t* g_fHint = &geist_mono_22;   // absent-value hint
+const lv_font_t* g_fHint = &barlow_semibold_22;   // absent-value hint
 
 // DELTA-value right-edge anchor — the tick re-applies it when the value font
 // swaps in, so it must match the top-band position.
@@ -52,7 +52,7 @@ int g_deltaOffX = 0, g_deltaOffY = 0;   // set by the setup
 
 namespace {
 
-// ---- palette — the Diagnostic dashboard's colors (see p4dash.cpp) ----------
+// ---- palette — the Diagnostic dashboard's colors ------------------------------
 constexpr uint32_t kPageBg  = 0x0c0d10;
 constexpr uint32_t kPanelBg = 0x16181c;
 constexpr uint32_t kBorder  = 0x2a2d35;
@@ -122,7 +122,7 @@ lv_obj_t* makeLabel(lv_obj_t* parent, const lv_font_t* font, uint32_t color, con
 }
 
 lv_obj_t* makeCaption(lv_obj_t* parent, uint32_t color, const char* txt) {
-  lv_obj_t* l = makeLabel(parent, &geist_mono_22, color, txt);
+  lv_obj_t* l = makeLabel(parent, &barlow_semibold_22, color, txt);
   lv_obj_set_style_text_letter_space(l, 3, 0);
   return l;
 }
@@ -223,9 +223,9 @@ void setDeltaLabel(lv_obj_t* l, int32_t deltaMs, bool valid) {
 } // namespace
 
 lv_obj_t* p4timing_setup() {
-  g_fCur = &geist_mono_time_72;
-  g_fVal = &geist_mono_time_48;
-  g_fLap = &geist_mono_96;
+  g_fCur = &barlow_bold_time_72;
+  g_fVal = &barlow_bold_time_48;
+  g_fLap = &barlow_bold_96;
   g_deltaOffX = kMargin + 16; g_deltaOffY = kTopY + 34;
   lv_obj_t* scr = lv_obj_create(NULL);   // own screen — the caller loads/pages it
   lv_obj_set_style_bg_color(scr, hex(kPageBg), 0);
@@ -234,7 +234,7 @@ lv_obj_t* p4timing_setup() {
   // --- top band: CURRENT (left) + live DELTA with trend arrow (right) --------------
   lv_obj_t* curCap = makeCaption(scr, kInkDim, "CURRENT");
   lv_obj_set_pos(curCap, kMargin + 16, kTopY);
-  s_curLap = makeLabel(scr, &geist_mono_time_72, kInk, "-:--.---");
+  s_curLap = makeLabel(scr, &barlow_bold_time_72, kInk, "-:--.---");
   lv_obj_set_pos(s_curLap, kMargin + 16, kTopY + 34);
 
   lv_obj_t* dltCap = makeCaption(scr, kInkDim, "DELTA");
@@ -246,13 +246,13 @@ lv_obj_t* p4timing_setup() {
   // render in the small ASCII caption font, nudged down to sit near the
   // slot's optical middle; the value font/position is restored the
   // moment a real value arrives.
-  s_deltaBig = makeLabel(scr, &geist_mono_22, kInkMiss, "finish a clean lap first");
+  s_deltaBig = makeLabel(scr, &barlow_semibold_22, kInkMiss, "finish a clean lap first");
   lv_obj_set_style_translate_y(s_deltaBig, 24, 0);
   lv_obj_align(s_deltaBig, LV_ALIGN_TOP_RIGHT, -(kMargin + 16), kTopY + 34);
   // Arrow sits LEFT of the delta value. The value is right-pinned and content-
   // sized, so anchor the arrow to a fixed x that clears the widest delta string
   // ("+12.3" in time_72 ≈ 6 glyphs ≈ 260px) — overlap-free without re-layout.
-  s_trendArrow = makeLabel(scr, &geist_sans_arrows_48, kInkMiss, "");
+  s_trendArrow = makeLabel(scr, &deck_arrows_48, kInkMiss, "");
   lv_obj_align(s_trendArrow, LV_ALIGN_TOP_RIGHT, -(kMargin + 16 + 300), kTopY + 46);
 
   // --- TIMING panel (left): LAST / BEST / PRED --------------------------------------
@@ -263,20 +263,20 @@ lv_obj_t* p4timing_setup() {
     lv_obj_t* cap = makeCaption(timing, kInkDim, tCaps[r]);
     lv_obj_set_pos(cap, 16, tRowY0 + r * tRowH);
   }
-  s_lastVal = makeLabel(timing, &geist_mono_22, kInkMiss, "finish a lap");
+  s_lastVal = makeLabel(timing, &barlow_semibold_22, kInkMiss, "finish a lap");
   lv_obj_set_style_translate_y(s_lastVal, 14, 0);
   lv_obj_set_pos(s_lastVal, 16, tRowY0 + 28);
-  s_lastDelta = makeLabel(timing, &geist_mono_time_36, kInkDim, "");
+  s_lastDelta = makeLabel(timing, &barlow_bold_time_36, kInkDim, "");
   lv_obj_align(s_lastDelta, LV_ALIGN_TOP_RIGHT, -16, tRowY0 + 36);
 
-  s_bestVal = makeLabel(timing, &geist_mono_22, kInkMiss, "finish a clean lap");
+  s_bestVal = makeLabel(timing, &barlow_semibold_22, kInkMiss, "finish a clean lap");
   lv_obj_set_style_translate_y(s_bestVal, 14, 0);
   lv_obj_set_style_radius(s_bestVal, 8, 0);          // purple pill on a new PB
   lv_obj_set_style_bg_opa(s_bestVal, LV_OPA_TRANSP, 0);
   lv_obj_set_style_pad_hor(s_bestVal, 6, 0);
   lv_obj_set_pos(s_bestVal, 10, tRowY0 + tRowH + 28);
 
-  s_predVal = makeLabel(timing, &geist_mono_22, kInkMiss, "comes with your best lap");
+  s_predVal = makeLabel(timing, &barlow_semibold_22, kInkMiss, "comes with your best lap");
   lv_obj_set_style_translate_y(s_predVal, 14, 0);
   lv_obj_set_pos(s_predVal, 16, tRowY0 + 2 * tRowH + 28);
 
@@ -301,11 +301,11 @@ lv_obj_t* p4timing_setup() {
     // 174px): BEST x84..~258, LIVE/LAST x300..~474, delta right-pinned from
     // ~486 (fmtDelta caps at 6 glyphs ≈ 130px) — three clean gaps at every
     // possible width. (First cut used 48pt and overlapped on real data.)
-    s_secBestLbl[i] = makeLabel(sectors, &geist_mono_time_36, kInkMiss, "--.---");
+    s_secBestLbl[i] = makeLabel(sectors, &barlow_bold_time_36, kInkMiss, "--.---");
     lv_obj_set_pos(s_secBestLbl[i], 84, rowY0 + i * rowH + 12);
-    s_secLive[i] = makeLabel(sectors, &geist_mono_time_36, kInkMiss, "--.---");
+    s_secLive[i] = makeLabel(sectors, &barlow_bold_time_36, kInkMiss, "--.---");
     lv_obj_set_pos(s_secLive[i], 300, rowY0 + i * rowH + 12);
-    s_secDelta[i] = makeLabel(sectors, &geist_mono_time_36, kInkDim, "");
+    s_secDelta[i] = makeLabel(sectors, &barlow_bold_time_36, kInkDim, "");
     lv_obj_align(s_secDelta[i], LV_ALIGN_TOP_RIGHT, -16, rowY0 + i * rowH + 12);
     s_secBestPrev[i][0] = 0;
     s_secBestBeforeMs[i] = -1;
@@ -315,7 +315,7 @@ lv_obj_t* p4timing_setup() {
   // --- bottom band: LAP + sector disc + flag slot ---------------------------------------
   lv_obj_t* lapCap = makeCaption(scr, kInkDim, "LAP");
   lv_obj_set_pos(lapCap, kMargin + 8, kBotY + 4);
-  s_lapVal = makeLabel(scr, &geist_mono_96, kInk, "-");
+  s_lapVal = makeLabel(scr, &barlow_bold_96, kInk, "-");
   lv_obj_set_style_radius(s_lapVal, 8, 0);
   lv_obj_set_style_bg_opa(s_lapVal, LV_OPA_TRANSP, 0);
   lv_obj_set_style_pad_hor(s_lapVal, 10, 0);
@@ -323,7 +323,7 @@ lv_obj_t* p4timing_setup() {
 
   s_secDisc = makeBox(scr, 110, 110, 0x1c1c1e, LV_RADIUS_CIRCLE);
   lv_obj_set_pos(s_secDisc, 320, kBotY + (kBotH - 110) / 2);
-  s_secNum = makeLabel(s_secDisc, &geist_mono_96, kInkMiss, "-");
+  s_secNum = makeLabel(s_secDisc, &barlow_bold_96, kInkMiss, "-");
   lv_obj_center(s_secNum);
 
   s_flagSlot = makeBox(scr, 280, 80, kBarBg, 8);
@@ -380,10 +380,10 @@ void p4timing_tick(bool waitingForData) {
     if (trendState == 0) {
       lv_label_set_text(s_trendArrow, "");
     } else if (trendState > 0) {                 // delta rising = losing time
-      lv_label_set_text(s_trendArrow, "\xE2\x86\x91");   // U+2191 up arrow (Geist)
+      lv_label_set_text(s_trendArrow, "\xE2\x86\x91");   // U+2191 up arrow (Geist, deck_arrows_48)
       lv_obj_set_style_text_color(s_trendArrow, hex(kRed), 0);
     } else {                                     // delta falling = gaining
-      lv_label_set_text(s_trendArrow, "\xE2\x86\x93");   // U+2193 down arrow (Geist)
+      lv_label_set_text(s_trendArrow, "\xE2\x86\x93");   // U+2193 down arrow (Geist, deck_arrows_48)
       lv_obj_set_style_text_color(s_trendArrow, hex(kGreen), 0);
     }
   }
