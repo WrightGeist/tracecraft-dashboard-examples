@@ -24,12 +24,12 @@ def function(source, name):
 
 rpm = (ROOT / "t4-s3-deck/src/eez_effects/eez_effects.h").read_text()
 macro = (ROOT / "macropad-dash/src/main.cpp").read_text()
-dash = (ROOT / "waveshare-p4-deck/src/ui_p4dash/p4dash.cpp").read_text()
+endurance = (ROOT / "waveshare-p4-deck/src/ui_p4dash/endurance_logic.h").read_text().replace("#pragma once", "")
 strategy = (ROOT / "waveshare-p4-deck/src/ui_p4strategy/p4strategy.cpp").read_text()
 functions = "\n".join([
     function(rpm, "dashRpmMax"), function(rpm, "dashRpmShift"),
     macro[macro.index("enum class Fmt"):macro.index("struct Page")],
-    function(macro, "fmtCell"), function(dash, "formatLevel"),
+    function(macro, "fmtCell"), endurance,
     function(strategy, "number"), function(strategy, "p4strategy_tick"),
 ])
 pages = macro[macro.index("struct Page"):macro.index("#undef TBD") + len("#undef TBD")]
@@ -96,12 +96,12 @@ int main() {
   tcStore.put(TC_CH_TC_LEVEL, 1);
   fmtCell(output, sizeof output, dial, false);
   assert(!strcmp(output, "ON"));
-  formatLevel(output, sizeof output, INT32_MIN, true);
-  assert(!strcmp(output, "--"));
-  formatLevel(output, sizeof output, 0, true);
-  assert(!strcmp(output, "OFF"));
-  formatLevel(output, sizeof output, 0, false);
-  assert(!strcmp(output, "0"));
+  endurance::level(output, sizeof output, "TC", false, 0);
+  assert(!strcmp(output, "TC --"));
+  endurance::level(output, sizeof output, "TC", true, 0);
+  assert(!strcmp(output, "TC OFF"));
+  endurance::level(output, sizeof output, "ABS", true, 2);
+  assert(!strcmp(output, "ABS 2"));
   // Real MacroPad page definitions and layout: three-character OFF indicators
   // must fit the right edge of the 128-pixel OLED, alongside the dial labels.
   for (const Page& page : kPages) {

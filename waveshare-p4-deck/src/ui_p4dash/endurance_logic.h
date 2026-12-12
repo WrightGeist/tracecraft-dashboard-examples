@@ -40,6 +40,12 @@ inline void gap(char* out, size_t size, float seconds, int laps, bool lapsKnown,
   else if (lapsKnown && valid(seconds)) std::snprintf(out,size,"%.1f s",seconds);
   else std::snprintf(out,size,"%s",fallback && *fallback?fallback:"--");
 }
+// Driver-aid setting: missing and OFF are different things.
+inline void level(char* out, size_t size, const char* name, bool known, long value) {
+  if (!known) std::snprintf(out,size,"%s --",name);
+  else if (value==0) std::snprintf(out,size,"%s OFF",name);
+  else std::snprintf(out,size,"%s %ld",name,value);
+}
 inline void duration(char* out, size_t size, float seconds) {
   if (!valid(seconds)) { std::snprintf(out,size,"--"); return; }
   unsigned t=static_cast<unsigned>(std::fmin(seconds,359999));

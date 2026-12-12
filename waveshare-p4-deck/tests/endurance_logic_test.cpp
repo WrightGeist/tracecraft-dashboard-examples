@@ -19,6 +19,9 @@ int main() {
   gap(b,sizeof(b),0.9f,0,false,"");assert(!strcmp(b,"--"));
   gap(b,sizeof(b),0.9f,0,false,"+1 LAP");assert(!strcmp(b,"+1 LAP"));
   gap(b,sizeof(b),0.9f,INT32_MIN,true,"");assert(!strcmp(b,"--"));
+  level(b,sizeof(b),"TC",false,0);assert(!strcmp(b,"TC --"));
+  level(b,sizeof(b),"TC",true,0);assert(!strcmp(b,"TC OFF"));
+  level(b,sizeof(b),"ABS",true,3);assert(!strcmp(b,"ABS 3"));
   duration(b,sizeof(b),NAN);assert(!strcmp(b,"--"));
   duration(b,sizeof(b),1320);assert(!strcmp(b,"22:00"));
   duration(b,sizeof(b),3600);assert(!strcmp(b,"1:00:00"));

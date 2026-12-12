@@ -81,9 +81,7 @@ void distance(lv_obj_t* obj,float meters,const char* direction) {
 }
 void setting(lv_obj_t* obj,const char* name,uint8_t channel) {
   char b[32];
-  if (!has(channel)) snprintf(b,sizeof(b),"%s --",name);
-  else if(tcStore.getInt(channel)==0) snprintf(b,sizeof(b),"%s OFF",name);
-  else snprintf(b,sizeof(b),"%s %ld",name,(long)tcStore.getInt(channel));
+  endurance::level(b,sizeof(b),name,has(channel),has(channel)?(long)tcStore.getInt(channel):0);
   text(obj,b);
 }
 void intervention(lv_obj_t* obj,bool pulse,uint32_t now,uint32_t& at,bool& held) {
