@@ -4,4 +4,5 @@
 // channels. Live-only (never recorded).
 struct _lv_obj_t;
 _lv_obj_t* p4sys_setup();
+_lv_obj_t* p4sys_bars_setup();
 void p4sys_tick(bool waitingForData);

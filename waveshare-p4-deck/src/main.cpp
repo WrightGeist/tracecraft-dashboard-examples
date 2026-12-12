@@ -1,6 +1,6 @@
 /**
  * TraceCraft P4 deck (Waveshare ESP32-P4 5" 1280x720): nine pages, swiped like a
- * phone — race dash, timing, weather, opponents, host-PC system, race focus, frame
+ * phone — endurance, timing, weather, opponents, host-PC system, system load, frame
  * rate, g-force, fuel/session/pit. Tap the left or right half of the screen for brightness.
  *
  * The shared runtime (USB, display, boot
@@ -11,12 +11,11 @@
 #include "boards/waveshare_p4_lcd5.h"
 #include "boards/waveshare_p4_lcd5_controls.h"
 #include "tc_generated.h"               // channel registry + per-page views
-#include "ui_p4dash/p4dash.h"           // the page deck: race dash,
+#include "ui_p4dash/p4endurance.h"      // the page deck: endurance instruments,
 #include "ui_p4timing/p4timing.h"       // lap/sector timing,
 #include "ui_p4weather/p4weather.h"     // weather/track conditions,
 #include "ui_p4opponents/p4opponents.h" // opponents / live timing,
 #include "ui_p4sys/p4sys.h"             // host-PC system diagnostics (CPU/RAM/GPU/VRAM traces)
-#include "ui_p4race/p4race.h"           // gear / position / flag-frame race-focus page
 #include "ui_p4fps/p4fps.h"             // game frame-rate hero + rolling trace
 #include "ui_p4strategy/p4strategy.h"
 #include "ui_p4gforce/p4gforce.h"       // friction circle + separate vertical-G column
@@ -30,9 +29,9 @@ using namespace tracecraft;
 static App app;
 static board::P4Controls controls(app);
 
-// The deck carries the Geist Sans subsets (ui_p4dash/fonts/).
-LV_FONT_DECLARE(geist_sans_24);
-LV_FONT_DECLARE(geist_sans_14);
+// The deck carries the Barlow Semi Condensed subsets (ui_p4dash/fonts/).
+LV_FONT_DECLARE(barlow_semibold_24);
+LV_FONT_DECLARE(barlow_semibold_14);
 // ONE waiting-for-telemetry modal for every P4 page. The pages used to carry
 // their own hint labels in three different places; this lives on
 // lv_layer_top() so it centers over whichever page is loaded. Non-clickable,
@@ -82,12 +81,12 @@ static void waitModalInit() {
   lv_obj_set_pos(s_waitDot, 32, 34);
 
   s_waitTitle = lv_label_create(s_waitModal);
-  lv_obj_set_style_text_font(s_waitTitle, &geist_sans_24, 0);
+  lv_obj_set_style_text_font(s_waitTitle, &barlow_semibold_24, 0);
   lv_obj_set_style_text_color(s_waitTitle, lv_color_hex(0xf1f2f5), 0);
   lv_obj_set_pos(s_waitTitle, 58, 24);
 
   s_waitSub = lv_label_create(s_waitModal);
-  lv_obj_set_style_text_font(s_waitSub, &geist_sans_14, 0);
+  lv_obj_set_style_text_font(s_waitSub, &barlow_semibold_14, 0);
   lv_obj_set_style_text_color(s_waitSub, lv_color_hex(0x98989e), 0);
   lv_obj_set_pos(s_waitSub, 58, 62);
   // Text is set on first tick (it depends on whether the recorder is connected).
@@ -139,7 +138,7 @@ static void waitModalTick(bool waiting, bool recorderConnected) {
 }
 
 #include "esp_heap_caps.h"
-// --- Swipeable page deck: nine pages, see kPageN ------------------------------
+// --- Swipeable page deck: nine pages, see kPageN -----------------------------
 // All pages build at boot and ALL tick every loop (change-detection makes an
 // idle page nearly free). The host streams only the current page's view, so a
 // hidden page ticks against the values it last had; what must stay current while
@@ -155,7 +154,7 @@ static void waitModalTick(bool waiting, bool recorderConnected) {
 // loops are deliberately blocking: LVGL must not flush bands over the PPA
 // composition, so it isn't serviced until motion lands, then the framebuffer is
 // handed back with an ordinary screen load + full repaint of identical pixels.
-static constexpr int kPageN   = 9;   // race dash / timing / weather / opponents / system / race-focus / fps / g-force
+static constexpr int kPageN   = 9;   // endurance / timing / weather / opponents / system / system-load / fps / g-force / strategy
 static lv_obj_t*     s_pages[kPageN] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
 static int           s_page   = 0;
 
@@ -166,7 +165,7 @@ static int           s_page   = 0;
 // usually lifted before the pixels were ready: the drag never engaged, and the
 // driver saw nothing move, then a pause, then a canned slide. So every page keeps
 // a picture (1280x720 RGB565 in PSRAM, 1.8 MB; the nine plus the scratch grab
-// are ~18 MB of the P4's 32). All nine are drawn at boot, one per loop lap,
+// are ~18.4 MB of the P4's 32). All nine are drawn at boot, one per loop lap,
 // mostly under the splash; after that, the page you swipe away from is captured
 // off the glass by the PPA grab the slide makes anyway (~3ms). A page slides in
 // as it looked when you last left it, and goes live a frame or two after it
@@ -190,7 +189,7 @@ static int p4deckPrev(int from) { return (from + kPageN - 1) % kPageN; }
 #endif
 static const uint8_t* const kPageView[kPageN] = {
   TC_VIEW_DASH, TC_VIEW_TIMING, TC_VIEW_WEATHER, TC_VIEW_OPPONENTS,
-  TC_VIEW_SYSTEM, TC_VIEW_RACE, TC_VIEW_FPS, TC_VIEW_GFORCE, TC_VIEW_STRATEGY,
+  TC_VIEW_SYSTEM, TC_VIEW_SYSTEM, TC_VIEW_FPS, TC_VIEW_GFORCE, TC_VIEW_STRATEGY,
 };
 
 // The view for the page on the glass, announced as a page lands. A no-op when it
@@ -494,18 +493,18 @@ static bool p4deckGesture(board::TouchGesture g, int16_t, int16_t) {
 
 void setup() {
   app.begin(TRACECRAFT_DEVICE_NAME, board::renderer(), board::hasPSRAM());
-  controls.setChipFont(&geist_sans_24);
+  controls.setChipFont(&barlow_semibold_24);
   controls.onGesture(p4deckGesture);
-  s_pages[0] = p4dash_setup();        // deck order: race / timing / weather / opponents / system
+  s_pages[0] = p4endurance_setup();   // deck order: endurance / timing / weather / opponents / system
   s_pages[1] = p4timing_setup();
   s_pages[2] = p4weather_setup();
   s_pages[3] = p4opponents_setup();
   s_pages[4] = p4sys_setup();
-  s_pages[5] = p4race_setup();
+  s_pages[5] = p4sys_bars_setup();
   s_pages[6] = p4fps_setup();
   s_pages[7] = p4gforce_setup();
   s_pages[8] = p4strategy_setup();
-  s_page = 5;                     // RACE (gear/position/lights) boots first
+  s_page = 0;                     // Endurance boots first
   lv_screen_load(s_pages[s_page]);
   p4deckPageView();               // announced once a host has HELLOed
   p4deckPicsInit();               // a picture per page; drawn one per lap by p4deckTick
@@ -520,7 +519,7 @@ void loop() {
   app.loop();
   controls.readyCue();
   TC_LOOPMARK('d');
-  p4dash_tick(app.waiting());     // tick EVERY page — see the deck comment above
+  p4endurance_tick(app.waiting());
   TC_LOOPMARK('e');
   p4timing_tick(app.waiting());
   TC_LOOPMARK('f');
@@ -529,7 +528,6 @@ void loop() {
   p4opponents_tick(app.waiting());
   TC_LOOPMARK('h');
   p4sys_tick(app.waiting());
-  p4race_tick(app.waiting());
   p4fps_tick(app.waiting());
   p4gforce_tick(app.waiting());
   p4strategy_tick(app.waiting());

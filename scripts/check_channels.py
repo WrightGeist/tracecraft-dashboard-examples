@@ -53,7 +53,8 @@ p4 = ROOT / "waveshare-p4-deck"
 declarations = json.loads((p4 / "waveshare_p4_lcd5_deck.channels.json").read_text())
 for view, names in declarations["views"].items():
     folder = {"system": "sys"}.get(view, view)
-    source = (p4 / f"src/ui_p4{folder}/p4{folder}.cpp").read_text()
+    page = {"dash": "endurance"}.get(view, folder)
+    source = (p4 / f"src/ui_p4{folder}/p4{page}.cpp").read_text()
     used = {n.lower() for n in re.findall(r"TC_CH_([A-Z][A-Z0-9_]*[A-Z0-9])\b", source)}
     missing = used - set(names) - set(declarations.get("always", []))
     assert not missing, f"P4 {view} reads unsubscribed channels: {sorted(missing)}"

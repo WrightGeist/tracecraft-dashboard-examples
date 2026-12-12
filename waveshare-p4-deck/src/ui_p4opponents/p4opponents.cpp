@@ -24,10 +24,10 @@
 // fewer than six cars -> short tower), and the whole page shows a WAITING
 // overlay until any opponent name arrives. We never invent a rival.
 //
-// Typography follows the deck: the title borrows the shared Geist Mono heading
-// voice (uppercase); everything else — names, gaps, class tags — is Geist Sans,
+// Typography follows the deck: the title borrows the shared Barlow Semi Condensed heading
+// voice (uppercase); everything else — names, gaps, class tags — is Barlow Semi Condensed,
 // because the gap/class strings mix letters and digits ("+1 LAP", "LMGT3") and
-// the mono subsets carry digits only. Fonts live in ui_p4dash/fonts/, declared
+// the numeric subsets carry digits only. Fonts live in ui_p4dash/fonts/, declared
 // once and shared across every deck page.
 #include <Arduino.h>
 #include <lvgl.h>
@@ -36,12 +36,12 @@
 #include "p4opponents.h"
 #include "tc_generated.h"
 
-LV_FONT_DECLARE(geist_mono_22);   // page title — the deck's shared heading voice
-LV_FONT_DECLARE(geist_sans_16);   // chip text (class tags)
-LV_FONT_DECLARE(geist_sans_24);   // captions, tower name/gap, badge
-LV_FONT_DECLARE(geist_sans_28);   // battle caption, tower position
-LV_FONT_DECLARE(geist_sans_32);   // section caption, class badge
-LV_FONT_DECLARE(geist_sans_40);   // battle driver name + gap (the hero rows)
+LV_FONT_DECLARE(barlow_semibold_22);   // page title — the deck's shared heading voice
+LV_FONT_DECLARE(barlow_semibold_16);   // chip text (class tags)
+LV_FONT_DECLARE(barlow_semibold_24);   // captions, tower name/gap, badge
+LV_FONT_DECLARE(barlow_semibold_28);   // battle caption, tower position
+LV_FONT_DECLARE(barlow_semibold_32);   // section caption, class badge
+LV_FONT_DECLARE(barlow_semibold_40);   // battle driver name + gap (the hero rows)
 
 namespace {
 
@@ -209,9 +209,9 @@ lv_obj_t* p4opponents_setup() {
   lv_obj_remove_flag(scr, LV_OBJ_FLAG_SCROLLABLE);
 
   // --- header: title + class-position pill ----------------------------------------
-  s_title = makeCaption(scr, &geist_mono_22, kInk, "OPPONENTS", 3);
+  s_title = makeCaption(scr, &barlow_semibold_22, kInk, "OPPONENTS", 3);
   lv_obj_set_pos(s_title, kM + 4, 40);
-  s_badge = makeChip(scr, &geist_sans_32);
+  s_badge = makeChip(scr, &barlow_semibold_32);
   lv_obj_set_style_bg_opa(s_badge, 40, 0);
   lv_obj_align(s_badge, LV_ALIGN_TOP_RIGHT, -(kM + 4), 28);
   lv_obj_add_flag(s_badge, LV_OBJ_FLAG_HIDDEN);
@@ -227,22 +227,22 @@ lv_obj_t* p4opponents_setup() {
     // A thin accent bar down the inner edge keys each card to its role color.
     lv_obj_t* bar = makeBox(card, 6, kBattleH - 44, bAcc[i], 3);
     lv_obj_set_pos(bar, 22, 22);
-    lv_obj_t* cap = makeCaption(card, &geist_sans_28, bAcc[i], bCap[i], 2);
+    lv_obj_t* cap = makeCaption(card, &barlow_semibold_28, bAcc[i], bCap[i], 2);
     lv_obj_set_pos(cap, 44, 22);
-    s_bClass[i] = makeChip(card, &geist_sans_24);
+    s_bClass[i] = makeChip(card, &barlow_semibold_24);
     lv_obj_align(s_bClass[i], LV_ALIGN_TOP_RIGHT, -22, 22);
-    s_bName[i] = makeLabel(card, &geist_sans_40, kInk, "");
+    s_bName[i] = makeLabel(card, &barlow_semibold_40, kInk, "");
     lv_label_set_long_mode(s_bName[i], LV_LABEL_LONG_DOT);
     lv_obj_set_width(s_bName[i], kCardW - 68);
     lv_obj_set_pos(s_bName[i], 44, 78);
-    s_bGap[i] = makeLabel(card, &geist_sans_40, bAcc[i], "");
+    s_bGap[i] = makeLabel(card, &barlow_semibold_40, bAcc[i], "");
     lv_obj_set_pos(s_bGap[i], 44, 150);
   }
 
   // --- running-order tower --------------------------------------------------------
   s_twr = makeBox(scr, kTwrW, kTwrH, kCard, 24);
   lv_obj_set_pos(s_twr, kM, kTwrY);
-  lv_obj_t* twrCap = makeCaption(s_twr, &geist_sans_32, kInk2, "RUNNING ORDER", 2);
+  lv_obj_t* twrCap = makeCaption(s_twr, &barlow_semibold_32, kInk2, "RUNNING ORDER", 2);
   lv_obj_set_pos(twrCap, 26, 18);
   for (int i = 0; i < 6; i++) {
     lv_obj_t* row = lv_obj_create(s_twr);
@@ -260,15 +260,15 @@ lv_obj_t* p4opponents_setup() {
     s_row[i] = row;
     lv_obj_t* badge = makeBox(row, 48, 34, kInset, 9);
     lv_obj_align(badge, LV_ALIGN_LEFT_MID, 0, 0);
-    s_rowPos[i] = makeLabel(badge, &geist_sans_28, kInk, "");
+    s_rowPos[i] = makeLabel(badge, &barlow_semibold_28, kInk, "");
     lv_obj_center(s_rowPos[i]);
-    s_rowName[i] = makeLabel(row, &geist_sans_28, kInk, "");
+    s_rowName[i] = makeLabel(row, &barlow_semibold_28, kInk, "");
     lv_label_set_long_mode(s_rowName[i], LV_LABEL_LONG_DOT);
     lv_obj_set_width(s_rowName[i], kNameW);
     lv_obj_align(s_rowName[i], LV_ALIGN_LEFT_MID, kColName, 0);
-    s_rowCls[i] = makeChip(row, &geist_sans_16);
+    s_rowCls[i] = makeChip(row, &barlow_semibold_16);
     lv_obj_align(s_rowCls[i], LV_ALIGN_LEFT_MID, kColClass, 0);
-    s_rowGap[i] = makeLabel(row, &geist_sans_24, kInk2, "");
+    s_rowGap[i] = makeLabel(row, &barlow_semibold_24, kInk2, "");
     lv_obj_align(s_rowGap[i], LV_ALIGN_RIGHT_MID, 0, 0);
     lv_obj_add_flag(row, LV_OBJ_FLAG_HIDDEN);
   }
@@ -276,10 +276,10 @@ lv_obj_t* p4opponents_setup() {
   // --- idle overlay ---------------------------------------------------------------
   s_empty = makeBox(scr, 780, 200, kCard, 24);
   lv_obj_center(s_empty);
-  lv_obj_t* et = makeLabel(s_empty, &geist_sans_40, kInk, "WAITING FOR RACE DATA");
+  lv_obj_t* et = makeLabel(s_empty, &barlow_semibold_40, kInk, "WAITING FOR RACE DATA");
   lv_obj_set_style_text_letter_space(et, 1, 0);
   lv_obj_align(et, LV_ALIGN_CENTER, 0, -22);
-  lv_obj_t* es = makeLabel(s_empty, &geist_sans_28, kInk2,
+  lv_obj_t* es = makeLabel(s_empty, &barlow_semibold_28, kInk2,
                            "Opponent timing appears during a race session.");
   lv_obj_align(es, LV_ALIGN_CENTER, 0, 30);
 
