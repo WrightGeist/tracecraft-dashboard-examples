@@ -8,20 +8,40 @@ channels it wants, and streams them, with no setup on the PC.
 Each folder is a complete, standalone [PlatformIO](https://platformio.org) project. Copy
 one, change it, and it is yours.
 
-| Project | What | Board |
+## Which ones are for you
+
+- **You want a dashboard to use:** start with [Dashboards to flash and drive](#dashboards-to-flash-and-drive). Each is a finished dash for one board. Flash it, plug it in and drive.
+- **You want to build your own:** start with [Developer examples](#developer-examples). These are small templates and tools that show one technique each.
+
+Every project is open source either way, so a finished dashboard is also a larger worked example.
+
+## Dashboards to flash and drive
+
+| Project | What it shows | Board |
 |---|---|---|
-| [channel-monitor](channel-monitor/) | Channel monitor | Lilygo T4-S3, Lilygo T-Display S3, Elecrow CrowPanel 1.28" round, or Waveshare ESP32-P4-WIFI6-Touch-LCD-5 |
-| [t4-s3-eez-dash](t4-s3-eez-dash/) | T4-S3 EEZ dashboard | Lilygo T4-S3 AMOLED, 450x600 |
-| [t4-s3-deck](t4-s3-deck/) | T4-S3 deck | Lilygo T4-S3 AMOLED, 450x600, with the CST226 touch panel |
-| [t-display-s3-gmeter](t-display-s3-gmeter/) | T-Display S3 G-meter | Lilygo T-Display S3, 320x170 ST7789 |
-| [t-display-s3-amoled-dash](t-display-s3-amoled-dash/) | T-Display S3 AMOLED driver dash | Lilygo T-Display S3 AMOLED, 536x240 RM67162 |
-| [t-display-s3-led-clock](t-display-s3-led-clock/) | LED Session Clock | LilyGO T-Display S3 V1.2, 320x170 ST7789 |
-| [crowpanel-round-dash](crowpanel-round-dash/) | CrowPanel round dash and encoder gamepad | Elecrow CrowPanel 1.28" round, 240x240 GC9A01, with the rotary encoder |
-| [waveshare-p4-deck](waveshare-p4-deck/) | Waveshare P4 deck | Waveshare ESP32-P4-WIFI6-Touch-LCD-5, 720x1280 MIPI-DSI |
-| [headless-serial-console](headless-serial-console/) | Headless serial console | Any ESP32-S3 board |
-| [trinket-shift-light](trinket-shift-light/) | Trinket M0 shift light | Adafruit Trinket M0 |
-| [pico-shift-light](pico-shift-light/) | Raspberry Pi Pico shift light | Raspberry Pi Pico |
-| [macropad-dash](macropad-dash/) | MacroPad gamepad and dash | Adafruit MacroPad RP2040 |
+| [waveshare-p4-deck](waveshare-p4-deck/) | Nine swipeable pages: endurance, timing, weather, opponents, system, frame rate, g-force and fuel/session/pit | Waveshare ESP32-P4-WIFI6-Touch-LCD-5, 720x1280 MIPI-DSI |
+| [t4-s3-deck](t4-s3-deck/) | Four swipeable pages: dashboard, tires and brakes, performance and a sector badge | Lilygo T4-S3 AMOLED, 450x600, with the CST226 touch panel |
+| [t-display-s3-amoled-dash](t-display-s3-amoled-dash/) | Tire temperature, pit limiter, fuel and performance screens | Lilygo T-Display S3 AMOLED, 536x240 RM67162 |
+| [t-display-s3-led-clock](t-display-s3-led-clock/) | LED Session Clock: session countdown, flags and pit limiter | LilyGO T-Display S3 V1.2, 320x170 ST7789 |
+| [t-display-s3-gmeter](t-display-s3-gmeter/) | G-meter with a friction circle, trail and session peaks | Lilygo T-Display S3, 320x170 ST7789 |
+| [crowpanel-round-dash](crowpanel-round-dash/) | Brake bias and engine map arcs, with the encoder as a gamepad | Elecrow CrowPanel 1.28" round, 240x240 GC9A01, with the rotary encoder |
+| [macropad-dash](macropad-dash/) | Cockpit dials on the OLED, with the keys and encoder as a gamepad | Adafruit MacroPad RP2040 |
+
+### LED Session Clock
+
+[![LED Session Clock showing a green 42:17 countdown](t-display-s3-led-clock/screenshot.png)](t-display-s3-led-clock/)
+
+The [LED Session Clock](t-display-s3-led-clock/) turns a LilyGO T-Display S3 into a 32 x 17 LED matrix. It counts down the session, flashes flags in their colors and gives the pit limiter priority. The image is rendered on a PC by the firmware's own drawing code, at three times the panel's 320x170 pixels.
+
+## Developer examples
+
+| Project | What it teaches | Board |
+|---|---|---|
+| [channel-monitor](channel-monitor/) | Every channel the host streams, as a scrolling list. The first thing to flash when bringing up a new board | Lilygo T4-S3, Lilygo T-Display S3, Elecrow CrowPanel 1.28" round, or Waveshare ESP32-P4-WIFI6-Touch-LCD-5 |
+| [headless-serial-console](headless-serial-console/) | The telemetry client with no display, printing to serial. The template for a logger, servo or CAN bridge | Any ESP32-S3 board |
+| [t4-s3-eez-dash](t4-s3-eez-dash/) | A dashboard designed visually in EEZ-Studio, with widgets bound to channels | Lilygo T4-S3 AMOLED, 450x600 |
+| [pico-shift-light](pico-shift-light/) | One LED driven by RPM. The template for any single-channel actuator | Raspberry Pi Pico |
+| [trinket-shift-light](trinket-shift-light/) | A shift light in 32 KB, the smallest part the libraries run on | Adafruit Trinket M0 |
 
 ## Build one
 
