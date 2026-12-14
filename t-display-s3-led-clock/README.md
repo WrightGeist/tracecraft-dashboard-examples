@@ -1,5 +1,9 @@
 # LED Session Clock
 
+![LED Session Clock showing a green 42:17 countdown](screenshot.png)
+
+*Rendered on a PC by the firmware's drawing code, at three times the panel's 320 × 170 pixels.*
+
 The Recorder's LED Session Clock on the LilyGO T-Display S3 V1.2 with its parallel ST7789 LCD. The 32 × 17 LED matrix uses square 10 × 10 pixel cells. It fills the 320 × 170 panel and shows the session countdown, flashes flags in their colors and gives the pit limiter priority. Once the driver crosses the line with the checkered flag out, it alternates the checkerboard and finishing position. The USB version uses the sim's flag channel for the finish signal. The desktop version can also receive a separate race-control finish signal.
 
 The panel briefly lights `88:88` at startup. It shows `--:--` while waiting for telemetry and when the countdown is unavailable or unlimited.
