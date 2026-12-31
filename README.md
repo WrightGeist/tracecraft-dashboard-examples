@@ -74,7 +74,8 @@ that TraceCraft made or endorses it.
 ## Channel compatibility
 
 The examples pin the downloadable **TraceCraftCore / TraceCraftDisplay 0.1.13**
-packages, except CrowPanel, which requires **0.1.14** for its gamepad.
+packages, except CrowPanel, which requires **0.1.14** for its gamepad, and the
+Waveshare P4 deck, which requires **0.1.17** to tell which channels a sim reports.
 The pit request, penalty and repair channels also require a Recorder
 version that publishes them; unsupported sim/car values display as unavailable.
 After building an example, run `python scripts/check_channels.py` to validate all

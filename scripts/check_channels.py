@@ -2,6 +2,9 @@
 
 Run after a PlatformIO build, or pass --sdk /path/to/TraceCraftCore.
 Uses the SDK's own generator to validate names, types and view masks.
+
+A project that pins a newer SDK than the others is checked against its own:
+--project NAME --sdk /path/to/its/TraceCraftCore.
 """
 import argparse
 import importlib.util
@@ -12,6 +15,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--sdk", type=Path)
+parser.add_argument("--project", help="check this project's channel names alone")
 args = parser.parse_args()
 sdk = args.sdk
 if sdk is None:
@@ -24,8 +28,18 @@ generator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
 manifest = json.loads((sdk / "protocol/channel-manifest.json").read_text(encoding="utf-8"))
 
+# Their channels are newer than the SDK the rest are checked against.
+OWN_SDK = {"waveshare-p4-deck"}
+
+if args.project and not (ROOT / args.project / "platformio.ini").exists():
+    parser.error(f"No such project: {args.project}")
 for project in sorted(ROOT.iterdir()):
     if not (project / "platformio.ini").exists():
+        continue
+    if args.project and project.name != args.project:
+        continue
+    if not args.project and project.name in OWN_SDK:
+        print(f"{project.name}: skipped, check it with --project {project.name}")
         continue
     sources = sorted(project.glob("*.channels.json"))
     if project.name == "t4-s3-eez-dash":
@@ -36,6 +50,9 @@ for project in sorted(ROOT.iterdir()):
         channels, masks = generator.load_board([str(p) for p in group])
         assert len(channels) <= 255, f"8-bit registry overflow: {project.name}"
         print(f"{project.name}: {len(channels)} channels, {len(masks)} views ({', '.join(p.name for p in group)})")
+
+if args.project:
+    raise SystemExit(0)
 
 monitor = ROOT / "channel-monitor"
 primary = json.loads((monitor / "monitor.channels.json").read_text())
@@ -51,6 +68,7 @@ assert set(primary + extended) == expected, f"Monitor coverage drift: {set(prima
 # another page's view. Otherwise its values silently freeze while it is visible.
 p4 = ROOT / "waveshare-p4-deck"
 declarations = json.loads((p4 / "waveshare_p4_lcd5_deck.channels.json").read_text())
+assert "net_ping_ms" in declarations["always"], "Ping history needs live samples on every page"
 for view, names in declarations["views"].items():
     folder = {"system": "sys"}.get(view, view)
     page = {"dash": "endurance"}.get(view, folder)

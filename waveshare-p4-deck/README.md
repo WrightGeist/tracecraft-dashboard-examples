@@ -4,6 +4,22 @@ Nine pages in one firmware, swiped between: endurance, timing, weather, opponent
 
 The SYSTEM / LOAD page sits beside SYSTEM and shows CPU, RAM, GPU and VRAM as horizontal 0–100% bars, with the same live values and secondary details. Both pages share the system channel view. A reported 0% remains valid; missing values show `--`.
 
+**SYSTEM** plots the last minute of **SERVER PING** in milliseconds, sampled
+twice a second even while other pages are visible. Its axis starts at 0–100 ms
+and expands to fit spikes. Missing samples leave gaps. **SYSTEM / LOAD** shows
+the current ping in the header. Both use the sim's live `net_ping_ms` channel.
+Online sessions in iRacing and AC EVO can report it.
+The readout shows `-- ms` when unavailable, including offline and during
+replay. A reported `0 ms` is valid.
+
+In a sim that never reports ping, such as ACC or Le Mans Ultimate, both pages say
+"Not available in this sim" for a moment and the readout fades out. On **SYSTEM**
+the other four graphs then grow into its space, and it all comes back with a sim
+that does report ping. The deck asks `tcStore.supported(TC_CH_NET_PING_MS)`, which
+needs TraceCraftCore 0.1.17 and recorder 0.4.138. With an older recorder ping stays
+on screen as `-- ms`. `layOutPing()` in `src/ui_p4sys/p4sys.cpp` is the code to copy
+for a readout of your own.
+
 ## Endurance page
 
 The first page keeps gear, speed, session-best delta, class position and race

@@ -14,6 +14,7 @@
   ],
   "always": [
     "game_fps",
+    "net_ping_ms",
     "sys_cpu_pct",
     "sys_ram_pct",
     "sys_ram_used_gb",
@@ -155,6 +156,7 @@
       "p6_gap_str"
     ],
     "system": [
+      "net_ping_ms",
       "sys_cpu_pct",
       "sys_ram_pct",
       "sys_ram_used_gb",
