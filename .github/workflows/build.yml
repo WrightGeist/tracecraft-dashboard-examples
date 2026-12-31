@@ -44,6 +44,9 @@ jobs:
       - name: Validate SDK channel declarations and monitor coverage
         if: matrix.project == 'crowpanel-round-dash'
         run: python scripts/check_channels.py --sdk crowpanel-round-dash/.pio/libdeps/crowpanel_round_dash/TraceCraftCore
+      - name: Validate the P4 deck's channels against its own SDK
+        if: matrix.project == 'waveshare-p4-deck'
+        run: python scripts/check_channels.py --project waveshare-p4-deck --sdk waveshare-p4-deck/.pio/libdeps/waveshare_p4_lcd5_deck/TraceCraftCore
       - name: Test dashboard value and missing-data behavior
         if: matrix.project == 'crowpanel-round-dash'
         run: python scripts/test_dashboard_logic.py

@@ -8,6 +8,10 @@ struct TestStore {
   std::array<double,256> numbers{};
   std::array<std::string,256> strings{};
   uint32_t sequence=0;
+  bool known=true;
+  std::array<bool,256> unsupported{};
+  bool presenceKnown() const { return known; }
+  bool supported(uint8_t c) const { return !unsupported[c]; }
   bool has(uint8_t c) const { return present[c]; }
   float getFloat(uint8_t c) const { return (float)numbers[c]; }
   int32_t getInt(uint8_t c) const { return (int32_t)numbers[c]; }
